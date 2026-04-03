@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Capacity Forecast Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div id="app">
+
+    <!-- Upload Screen -->
+    <div id="upload-screen">
+      <div class="page-header">
+        <div>
+          <h1>Team Capacity Forecast</h1>
+          <p class="subtitle">Upload your Excel file to generate the dashboard</p>
+        </div>
+      </div>
+
+      <div id="error-box" class="error" style="display:none"></div>
+
+      <div class="upload-zone" id="drop-zone" onclick="document.getElementById('file-input').click()">
+        <input type="file" id="file-input" accept=".xlsx,.xls" />
+        <div class="upload-icon">📂</div>
+        <div class="upload-title">Drop your Excel file here or click to browse</div>
+        <div class="upload-hint">
+          <strong>Sheet 1 — Team:</strong> Name &nbsp;|&nbsp; Leave Dates &nbsp;|&nbsp; Available Days<br />
+          <strong>Sheet 2 — JIRAs:</strong> JIRA ID &nbsp;|&nbsp; Project Initiative &nbsp;|&nbsp; Story Points &nbsp;|&nbsp; Assignee &nbsp;|&nbsp; Start Date &nbsp;|&nbsp; End Date
+        </div>
+      </div>
+
+      <div class="sample-btn-wrap">
+        <button class="btn btn-primary" onclick="loadSample()">Load sample data instead</button>
+      </div>
+
+      <div class="format-guide">
+        <h3>Excel file format guide</h3>
+        <div class="format-grid">
+          <div class="format-card">
+            <div class="format-card-title">Sheet 1 — Team</div>
+            <table>
+              <thead><tr><th>Name</th><th>Leave Dates</th><th>Available Days</th></tr></thead>
+              <tbody>
+                <tr><td>Aadhavan</td><td>Apr 18</td><td>21</td></tr>
+                <tr><td>Abhishek</td><td>Apr 7–8</td><td>19</td></tr>
+                <tr><td>Kishore</td><td>Apr 14–16</td><td>18</td></tr>
+                <tr><td>Ramya</td><td></td><td>22</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="format-card">
+            <div class="format-card-title">Sheet 2 — JIRAs</div>
+            <table>
+              <thead><tr><th>JIRA ID</th><th>Initiative</th><th>SP</th><th>Assignee</th><th>Start</th><th>End</th></tr></thead>
+              <tbody>
+                <tr><td>PROJ-101</td><td>Customer Portal</td><td>8</td><td>Aadhavan</td><td>01/04/2026</td><td>10/04/2026</td></tr>
+                <tr><td>PROJ-102</td><td>Data Platform</td><td>5</td><td>Abhishek</td><td>05/04/2026</td><td>18/04/2026</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard -->
+    <div id="dashboard" style="display:none"></div>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
